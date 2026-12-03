@@ -15,6 +15,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
+> **Tenstorrent fork:** this repository is Tenstorrent's fork of NIXL. Read [contrib/tt/CONTRIBUTING.md](contrib/tt/CONTRIBUTING.md) first: it explains how to report bugs, how pull requests are reviewed, and which rules below do not apply here. The upstream guidelines follow.
+
 # Contribution Guidelines
 
 Welcome to NIXL! This document provides guidelines for contributing to our modern C++20 project. Please read through these guidelines carefully before submitting your contribution.

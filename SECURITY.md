@@ -1,31 +1,39 @@
 <!--
-SPDX-FileCopyrightText: Copyright (c) 2024-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
 SPDX-License-Identifier: Apache-2.0
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
 -->
 
-# Report a Security Vulnerability
+# Security Policy
 
-To report a potential security vulnerability in any NVIDIA product, please use either:
-* This web form: [Security Vulnerability Submission Form](https://www.nvidia.com/en-us/support/submit-security-vulnerability/), or
-* Send email to: [NVIDIA PSIRT](mailto:psirt@nvidia.com)
+This repository is Tenstorrent's fork of [NIXL](https://github.com/ai-dynamo/nixl). This policy covers this repository and the packages built from it. If a vulnerability is also in upstream NIXL, Tenstorrent tells the upstream maintainers through their security policy after you report it here.
 
-If reporting a potential vulnerability via email, please encrypt it using NVIDIA’s public PGP key ([see PGP Key page](https://www.nvidia.com/en-us/security/pgp-key/)) and include the following information:
-1. Product/Driver name and version/branch that contains the vulnerability
-2. Type of vulnerability (code execution, denial of service, buffer overflow, etc.)
-3. Instructions to reproduce the vulnerability
-4. Proof-of-concept or exploit code
-5. Potential impact of the vulnerability, including how an attacker could exploit the vulnerability
+## Reporting a Vulnerability
 
-See https://www.nvidia.com/en-us/security/ for past NVIDIA Security Bulletins and Notices.
+If you discover a security vulnerability in this project, please report it responsibly using GitHub's private vulnerability reporting feature.
+
+**Do not report security vulnerabilities through public GitHub issues.**
+
+### How to Report
+
+1. Navigate to the **Security** tab of this repository
+2. Click **"Report a vulnerability"**
+3. Provide a detailed description of the vulnerability, including:
+   - Steps to reproduce the issue
+   - Potential impact
+   - Any suggested fixes (if applicable)
+
+For detailed instructions on privately reporting a security vulnerability, see [GitHub's documentation](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-a-vulnerability/privately-reporting-a-security-vulnerability).
+
+### Questions or Discussion
+
+If you have questions about the vulnerability or need to start a conversation about it, please contact **ospo@tenstorrent.com** directly.
+
+## Our Security Process
+
+1. **Report**: Submit a vulnerability report through GitHub's Security tab
+2. **Acknowledgment**: Tenstorrent will respond within **5 business days**
+3. **Triage**: Our team will assess the issue and update its priority and risk level
+4. **Fix Development**: A fix will be developed in a private branch, with reporter feedback when possible
+5. **Disclosure**: A security advisory will be published once the fix is patched and merged to the main branch
+
+Thank you for helping keep this project and our users safe!

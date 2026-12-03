@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # UCX patches for Tenstorrent card memory
 
 Apply to the UCX 1.23.0 release (`patch -p1` in the UCX source folder) before
