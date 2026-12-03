@@ -59,7 +59,8 @@ The RDMA libraries (`libibverbs` and the network card's provider) are not in
 the package; the machine's own are used.
 
 `nixl_tt` carries the UCX license as `licenses/UCX-LICENSE`, because it
-contains UCX libraries, and names Tenstorrent as its author. Its license
+contains UCX libraries, and `ATTRIBUTIONS-CPP.md`, which holds the licenses
+of the other C++ libraries it contains. It names Tenstorrent as its author. Its license
 field is `Apache-2.0 AND BSD-3-Clause AND MIT`.
 
 ## Run

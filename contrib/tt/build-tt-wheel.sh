@@ -87,6 +87,8 @@ cp "$UCX_PREFIX/LICENSE" licenses/UCX-LICENSE
 # "import nixl" looks for nixl_cu13 instead of nixl_tt.
 # Upstream's authors and license-files describe NVIDIA's wheels and their NVIDIA
 # proprietary UCX modules. nixl_tt is built from open-source UCX (BSD-3-Clause).
+# ATTRIBUTIONS-CPP.md holds the license texts of the other libraries in the wheel
+# (liburing, prometheus-cpp, Abseil and the header-only subprojects).
 python - <<'PY'
 import os
 
@@ -105,7 +107,13 @@ doc["project"]["authors"] = authors
 doc["project"]["license"] = "Apache-2.0 AND BSD-3-Clause AND MIT"
 doc["project"]["license-files"] = [
     f
-    for f in ["LICENSE", "NOTICE", "LICENSE_understanding.txt", "licenses/UCX-LICENSE"]
+    for f in [
+        "LICENSE",
+        "NOTICE",
+        "LICENSE_understanding.txt",
+        "ATTRIBUTIONS-CPP.md",
+        "licenses/UCX-LICENSE",
+    ]
     if os.path.exists(f)
 ]
 with open("pyproject.toml", "w") as f:
