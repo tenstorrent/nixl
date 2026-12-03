@@ -24,3 +24,7 @@ a dma-buf for an address range, so this patch adds one:
   `ibv_reg_dmabuf_mr` instead of `ibv_reg_mr`.
 
 The table holds 1024 ranges. A Blackhole card needs 8, one per DRAM bank.
+
+## License
+
+The patches in this folder are licensed under the BSD 3-Clause License ([LICENSE](LICENSE)), the license of UCX, so that they can be offered to UCX upstream. The rest of this repository uses the Apache License 2.0.

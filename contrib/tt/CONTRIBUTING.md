@@ -41,7 +41,7 @@ This fork must keep exchanging transfers with an unmodified NIXL of the same ver
 - Every change to `main` goes through a pull request with one approving review. Direct pushes and force pushes to `main` are blocked.
 - Title each pull request with one label: `[bug]`, `[feat]`, `[build]`, `[test]`, `[doc]`, `[ci]` or `[upstream]`.
 - Keep a pull request in draft until its validation is done and recorded in the description.
-- Squash-merge ordinary pull requests. An `[upstream]` pull request, which merges a new upstream release tag into `main`, uses a merge commit so that the upstream history stays intact.
+- Squash-merge ordinary pull requests. The repository allows only squash merges. An `[upstream]` pull request, which merges a new upstream release tag into `main`, is the only exception: it uses a merge commit (see [Moving to a new upstream release](#moving-to-a-new-upstream-release)).
 - Sign off every commit (upstream requires the [DCO](https://developercertificate.org)): `Signed-off-by: Your Name <your.email@example.com>`. With AI assistance, add an accurate `Co-Authored-By:` trailer for the assistant and state the assistance in the pull request. The human submitter reviews every changed line and can defend it.
 - Run `pre-commit run` before each commit. The hooks come from upstream's `.pre-commit-config.yaml`.
 
@@ -62,7 +62,14 @@ Record in the pull request what ran, on which host, and what it did not cover.
 1. Fetch the upstream tag into this repository.
 2. Open an `[upstream]` pull request that merges the tag into `main`; resolve conflicts in the files listed in [Upstream files this fork changes](README.md#upstream-files-this-fork-changes).
 3. If NIXL's UCX version changes, port `contrib/tt/ucx-patches/` to it in the same pull request and say so.
-4. Validate as for a UCX backend change, then tag `vX.Y.Z-tt.1`.
+4. Validate as for a UCX backend change.
+5. Ask a repository admin to merge the pull request with a merge commit:
+   1. The admin turns on **Allow merge commits** in the repository settings (**Settings > General > Pull Requests**). If the `default-main-ruleset` ruleset limits the allowed merge methods to squash, the admin also adds **Merge** there.
+   2. The admin merges the pull request with **Create a merge commit**.
+   3. The admin turns off **Allow merge commits** again, and removes **Merge** from `default-main-ruleset` if it was added.
+6. Tag the merge commit `vX.Y.Z-tt.1`.
+
+A merge commit is necessary because it makes the upstream tag an ancestor of `main`. If the pull request is squashed, `main` does not contain the upstream commits, and git uses the earlier upstream release as the merge base for the next upstream merge. Git then applies all upstream changes since that earlier release again, and every upstream hunk that changed again can conflict.
 
 ## Upstream workflows
 
