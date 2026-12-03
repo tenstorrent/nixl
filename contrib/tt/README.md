@@ -1,7 +1,12 @@
+<!--
+SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # NIXL for Tenstorrent cards
 
-This branch lets the UCX backend transfer data directly to and from the memory
-on a Tenstorrent Blackhole card: an RDMA network card reads and writes the
+This fork lets the UCX (Unified Communication X) backend transfer data directly to and from the memory
+on a Tenstorrent Blackhole card: an RDMA (remote direct memory access) network card reads and writes the
 card's memory, and the data never passes through host memory. It is NIXL 1.5.0
 plus a small change to the UCX plugin and a patch to UCX itself. It exchanges
 transfers with an unmodified NIXL 1.5.0.
@@ -80,7 +85,7 @@ Pick the network card with UCX's usual variable, for example:
 - `import nixl` picks `nixl_tt` ahead of other NIXL builds installed in the
   same environment, except when a CUDA build of PyTorch is installed there.
 
-## Upstream files this branch changes
+## Upstream files this fork changes
 
 Tenstorrent-only files live under `contrib/tt/`, plus the new `src/plugins/ucx/dmabuf.cpp`, `src/plugins/ucx/dmabuf.h`, `test/gtest/ucx_dmabuf_test.cpp` and `test/python/test_tt_dmabuf.py`. These upstream files carry Tenstorrent hunks; check them first when merging a new upstream release:
 
@@ -93,4 +98,8 @@ Tenstorrent-only files live under `contrib/tt/`, plus the new `src/plugins/ucx/d
 | `test/unit/plugins/ucx/ucx_worker_test.cpp` | Follows the changed registration signature |
 | `src/bindings/python/nixl-meta/nixl/__init__.py` | `import nixl` tries `nixl_tt` first |
 | `.gitignore` | The build folders of `build-tt-wheel.sh` |
-| `README.md` | The Tenstorrent header |
+| `README.md` | The Tenstorrent sections at the top |
+| `CONTRIBUTING.md` | A pointer to the Tenstorrent contribution rules |
+| `SECURITY.md` | The Tenstorrent security policy |
+
+`NOTICE`, `LICENSE_understanding.txt`, `AGENTS.md`, `CLAUDE.md` and `.github/CODEOWNERS` are new files that upstream does not have. Keep the list of changed files in `NOTICE` the same as this table.

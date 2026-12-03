@@ -5,10 +5,41 @@ SPDX-License-Identifier: Apache-2.0
 
 # NIXL for Tenstorrent
 
-This is the Tenstorrent branch of [NIXL](https://github.com/ai-dynamo/nixl). It is NIXL 1.5.0 plus a small change to the UCX backend and a patch to UCX 1.23.0: an RDMA network card can then transfer the DRAM of a Tenstorrent Blackhole card directly, through a dma-buf. vLLM uses it for prefill/decode disaggregation on Tenstorrent hardware ([vllm-tt-plugin](https://github.com/tenstorrent/vllm-tt-plugin), `docs/PD_DISAGGREGATION.md`).
+## Overview
 
-- What changes, how to build, how to test: [contrib/tt/README.md](contrib/tt/README.md)
-- How to contribute to this branch: [contrib/tt/CONTRIBUTING.md](contrib/tt/CONTRIBUTING.md)
+This is Tenstorrent's fork of [NVIDIA Inference Xfer Library (NIXL)](https://github.com/ai-dynamo/nixl). It is NIXL 1.5.0 plus a small change to the UCX (Unified Communication X) backend and a patch to UCX 1.23.0. With these changes, an RDMA (remote direct memory access) network card can transfer the DRAM of a Tenstorrent Blackhole card directly, through a dma-buf, and the data does not go through host memory. [vllm-tt-plugin](https://github.com/tenstorrent/vllm-tt-plugin) uses it for prefill/decode disaggregation on Tenstorrent hardware.
+
+The fork stays compatible with upstream: it exchanges transfers with an unmodified NIXL 1.5.0. The Tenstorrent files are in [contrib/tt/](contrib/tt/), and [contrib/tt/README.md](contrib/tt/README.md#upstream-files-this-fork-changes) lists each upstream file that the fork changes. Changes are not contributed back to upstream automatically; Tenstorrent maintainers decide this for each change.
+
+## Getting started
+
+Requirements:
+
+- Linux, Tenstorrent Blackhole cards, and an RDMA network card whose driver can register a dma-buf (`ibv_reg_dmabuf_mr`).
+- tt-kmd (the Tenstorrent kernel-mode driver) 2.10.0 or newer, which exports card memory as a dma-buf.
+- A tt-metal build that exports DRAM banks as dma-bufs. This function is in review in [tenstorrent/tt-metal#68101](https://github.com/tenstorrent/tt-metal/pull/68101) and is not yet in a tt-metal release.
+
+Build and install the Python packages:
+
+```bash
+contrib/tt/build-tt-wheel.sh
+pip install dist/nixl_tt-*.whl dist/nixl-*.whl
+```
+
+[contrib/tt/README.md](contrib/tt/README.md) explains how to register card memory, how to run, how to test, and the known limits.
+
+## Contributing
+
+Report bugs with [GitHub Issues](https://github.com/tenstorrent/nixl/issues) and submit changes as pull requests. Maintainers review pull requests weekly. Read [contrib/tt/CONTRIBUTING.md](contrib/tt/CONTRIBUTING.md) before you contribute. All contributors must follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security vulnerabilities as [SECURITY.md](SECURITY.md) describes, not in public issues.
+
+## License
+
+- [LICENSE](LICENSE): Overall license for this project, except where specified. This is the unchanged upstream NIXL license (Apache License 2.0). Tenstorrent's changes are also released under the Apache License 2.0.
+- [LICENSE_understanding.txt](LICENSE_understanding.txt): Tenstorrent's clarification of how the license applies to this project.
+- [NOTICE](NOTICE): Copyright attributions, the upstream files that Tenstorrent changed, and third-party components.
+- [contrib/tt/ucx-patches/LICENSE](contrib/tt/ucx-patches/LICENSE): BSD 3-Clause License for the Tenstorrent patch to UCX, the same license as UCX.
+- [examples/device/ep/LICENSE-DeepEP](examples/device/ep/LICENSE-DeepEP): MIT License for the code under `examples/device/ep`, which is derived from DeepEP.
+- [licenses/NVIDIA-proprietary-LICENSE.txt](licenses/NVIDIA-proprietary-LICENSE.txt): License for the NVIDIA modules that upstream NIXL Python packages bundle.
 
 The upstream README follows.
 

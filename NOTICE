@@ -1,0 +1,73 @@
+NIXL for Tenstorrent
+Copyright 2026 Tenstorrent USA, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+================================================================================
+
+Upstream Project:
+
+This repository is Tenstorrent's fork of NVIDIA Inference Xfer Library (NIXL),
+https://github.com/ai-dynamo/nixl, release 1.5.0.
+Copyright (c) 2024-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Tenstorrent USA, Inc. changed the following upstream files. Each change adds
+support for memory that is backed by a dma-buf in the UCX backend, or adds
+Tenstorrent documentation:
+
+    meson.build
+    src/plugins/ucx/meson.build
+    src/plugins/ucx/ucx_backend.cpp
+    src/plugins/ucx/ucx_backend.h
+    src/plugins/ucx/ucx_utils.cpp
+    src/plugins/ucx/ucx_utils.h
+    src/bindings/python/nixl-meta/nixl/__init__.py
+    test/gtest/meson.build
+    test/unit/plugins/ucx/ucx_worker_test.cpp
+    .gitignore
+    README.md
+    CONTRIBUTING.md
+    SECURITY.md
+
+Files that carry an "SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc." header
+are original Tenstorrent work. They are licensed under the Apache License,
+Version 2.0, except contrib/tt/ucx-patches/0001-tt-dmabuf.patch, which is
+licensed under the BSD 3-Clause License, the license of UCX (see
+contrib/tt/ucx-patches/LICENSE).
+
+================================================================================
+
+Third-Party Dependencies:
+
+Unified Communication X (UCX), https://github.com/openucx/ucx
+    License: BSD-3-Clause
+    contrib/tt/ucx-patches/0001-tt-dmabuf.patch changes UCX 1.23.0 source
+    files. contrib/tt/build-tt-wheel.sh downloads UCX 1.23.0, applies the
+    patch, and puts the patched UCX libraries in the nixl_tt Python package.
+
+DeepEP, https://github.com/deepseek-ai/DeepEP
+    Copyright (c) 2025 DeepSeek
+    License: MIT (see examples/device/ep/LICENSE-DeepEP)
+    The code under examples/device/ep is derived from DeepEP.
+
+NVIDIA proprietary modules
+    License: LicenseRef-NvidiaProprietary
+    (see licenses/NVIDIA-proprietary-LICENSE.txt)
+    Upstream NIXL Python packages bundle libuct_ib_mlx5_ext.so,
+    libuct_ib_mlx5_gda.so and libuct_ib_mlx5_gdp.so. These modules are not
+    part of this repository's source code.
+
+Other third-party libraries that NIXL downloads or links, and their licenses,
+are listed in ATTRIBUTIONS-CPP.md, ATTRIBUTIONS-Python.md and
+ATTRIBUTIONS-Rust.md.

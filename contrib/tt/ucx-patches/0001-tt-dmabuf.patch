@@ -1,3 +1,8 @@
+SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
+SPDX-License-Identifier: BSD-3-Clause
+
+UCX 1.23.0: let a dma-buf back a registered address range. See README.md.
+
 --- a/src/ucs/memory/memtype_cache.c
 +++ b/src/ucs/memory/memtype_cache.c
 @@ -20,6 +20,8 @@

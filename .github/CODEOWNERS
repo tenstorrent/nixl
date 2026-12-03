@@ -1,2 +1,5 @@
-# Tenstorrent branch of NIXL. GitHub reads this file before the upstream CODEOWNERS at the repository root.
+# SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+# Tenstorrent fork of NIXL. GitHub reads this file before the upstream CODEOWNERS at the repository root.
 *  @viktorpusTT @lingjunwenTT
