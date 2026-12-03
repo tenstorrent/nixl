@@ -24,9 +24,10 @@
 #
 # Environment:
 #   PYTHON  Python to build for (default: python3). The wheel only works with that version.
-#   WORK    scratch folder for downloads and builds (default: build-tt/ in the repository)
+#   WORK       scratch folder for downloads and builds (default: build-tt/ in the repository)
+#   MAKE_JOBS  parallel jobs for the UCX build (default: all cores); set it on a shared host
 #
-# Needs: uv, a C++20 compiler, and the RDMA development headers (libibverbs-dev).
+# Needs: uv, pkg-config, a C++20 compiler, and the RDMA development headers (libibverbs-dev).
 
 set -euo pipefail
 
@@ -56,7 +57,7 @@ if [ ! -d "$UCX_PREFIX" ]; then
         --enable-cma --enable-devel-headers --with-verbs --with-dm \
         --without-cuda --without-rocm --without-gdrcopy --without-dc \
         --without-rdmacm --without-gga --without-java --without-go --with-ze=no
-    make -j"$(nproc)"
+    make -j"${MAKE_JOBS:-$(nproc)}"
     make install
 fi
 
@@ -76,6 +77,36 @@ mkdir -p "$SRC"
 git -C "$NIXL_DIR" ls-files -z | (cd "$NIXL_DIR" && xargs -0 cp --parents -t "$SRC")
 cd "$SRC"
 python contrib/tomlutil.py --wheel-name nixl-tt pyproject.toml
+# NIXL's Python API imports torch only when it is installed. A declared torch lets pip
+# replace the environment's CPU torch with a CUDA build, and with CUDA torch present
+# "import nixl" looks for nixl_cu13 instead of nixl_tt.
+python - <<'PY'
+import tomlkit
+
+with open("pyproject.toml") as f:
+    doc = tomlkit.parse(f.read())
+deps = doc["project"]["dependencies"]
+for dep in [d for d in deps if str(d).split("=")[0].split("<")[0].split(">")[0].strip() == "torch"]:
+    deps.remove(dep)
+with open("pyproject.toml", "w") as f:
+    f.write(tomlkit.dumps(doc))
+PY
+
+# meson.build stops with "Your Abseil version is too old" when pkg-config finds an
+# Abseil without absl_log (Ubuntu 22.04's libabsl-dev 20210324), instead of building
+# the bundled subprojects/abseil-cpp. A pkg-config path without the system absl_*.pc
+# files makes meson build the bundled copy; other libraries are still found.
+PKG_DIR=$WORK/pkgconfig-without-absl
+rm -rf "$PKG_DIR"
+mkdir -p "$PKG_DIR"
+for d in $(pkg-config --variable pc_path pkg-config | tr : ' '); do
+    [ -d "$d" ] || continue
+    for f in "$d"/*.pc; do
+        [ -e "$f" ] || continue
+        case $(basename "$f") in absl_*) ;; *) ln -sf "$f" "$PKG_DIR/" ;; esac
+    done
+done
+export PKG_CONFIG_LIBDIR=$PKG_DIR
 uv build --wheel --no-build-isolation --python "$VENV/bin/python" \
     --out-dir "$WORK/wheels/built" \
     -Cbuild-dir="$BUILD" \

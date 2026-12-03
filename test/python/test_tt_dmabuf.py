@@ -16,7 +16,7 @@
 """Tenstorrent card memory to card memory over RDMA, through the Python API.
 
 Needs the packages from contrib/tt/build-tt-wheel.sh, a tt-metal with
-ttnn.cluster.export_dram_bank_dmabuf, Blackhole cards 0 and 1, and an RDMA
+ttnn.experimental.export_dram_bank_dmabuf, Blackhole cards 0 and 1, and an RDMA
 network card (pick it with UCX_NET_DEVICES). See contrib/tt/README.md.
 
 The test overwrites a scratch range of DRAM bank 0 on both cards. It checks
@@ -54,7 +54,7 @@ class Card:
         self.device_id = device_id
         entry = ttnn.cluster.get_dram_bank_table(device_id)[BANK]
         self.core = (entry["noc_x"], entry["noc_y"])
-        self.bank = ttnn.cluster.export_dram_bank_dmabuf(device_id, BANK)
+        self.bank = ttnn.experimental.export_dram_bank_dmabuf(device_id, BANK)
 
         self.agent = nixl_agent(f"card{device_id}", nixl_agent_config(backends=[]))
         self.agent.create_backend("UCX", {"dmabuf_memory": "true"})
@@ -80,7 +80,7 @@ class Card:
     def close(self):
         self.agent.deregister_memory(self.registered)
         os.close(self.bank["fd"])
-        ttnn.cluster.release_dram_bank_address_range(
+        ttnn.experimental.release_dram_bank_address_range(
             self.bank["address"], self.bank["size"]
         )
 
