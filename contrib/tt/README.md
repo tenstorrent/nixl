@@ -58,6 +58,10 @@ Set `PYTHON` to the Python version to build for, for example `PYTHON=3.12`, and 
 The RDMA libraries (`libibverbs` and the network card's provider) are not in
 the package; the machine's own are used.
 
+`nixl_tt` carries the UCX license as `licenses/UCX-LICENSE`, because it
+contains UCX libraries, and names Tenstorrent as its author. Its license
+field is `Apache-2.0 AND BSD-3-Clause AND MIT`.
+
 ## Run
 
 Pick the network card with UCX's usual variable, for example:
