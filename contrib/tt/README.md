@@ -17,7 +17,7 @@ The card's driver (tt-kmd 2.10.0 or newer) exports card memory as a dma-buf, a
 file descriptor that a network card can register. NIXL identifies memory by an
 address, and card memory has none, so the caller also reserves an address range
 as large as the dma-buf, with no access rights, to name it. tt-metal does both:
-`ttnn.cluster.export_dram_bank_dmabuf(device_id, bank_id)` returns `fd`,
+`ttnn.experimental.export_dram_bank_dmabuf(device_id, bank_id)` returns `fd`,
 `address` and `size` for one DRAM bank.
 
 Create the UCX backend with the parameter `dmabuf_memory=true`, and register
@@ -54,13 +54,19 @@ NIXL against it, and writes two Python packages to `dist/`:
 - `nixl_tt`: NIXL with the patched UCX inside it.
 - `nixl`: a small package that makes `import nixl` load `nixl_tt`.
 
-Set `PYTHON` to the Python version to build for, for example `PYTHON=3.12`.
-Install both:
+Set `PYTHON` to the Python version to build for, for example `PYTHON=3.12`, and `MAKE_JOBS` to limit the parallel jobs of the UCX build on a shared host. The script builds NIXL's bundled Abseil even when the system has an older one (Ubuntu 22.04's `libabsl-dev` stops NIXL's meson build otherwise). Install both packages into the environment that runs vLLM:
 
     pip install dist/nixl_tt-*.whl dist/nixl-*.whl
 
+`nixl_tt` declares `numpy` but not `torch`: NIXL's Python API uses torch only when it is installed, and installing a torch from the package index would replace the environment's CPU torch with a CUDA build, after which `import nixl` looks for a CUDA build of NIXL.
+
 The RDMA libraries (`libibverbs` and the network card's provider) are not in
 the package; the machine's own are used.
+
+`nixl_tt` carries the UCX license as `licenses/UCX-LICENSE`, because it
+contains UCX libraries, and `ATTRIBUTIONS-CPP.md`, which holds the licenses
+of the other C++ libraries it contains. It names Tenstorrent as its author. Its license
+field is `Apache-2.0 AND BSD-3-Clause AND MIT`.
 
 ## Run
 
