@@ -79,3 +79,18 @@ Pick the network card with UCX's usual variable, for example:
   not been tried.
 - `import nixl` picks `nixl_tt` ahead of other NIXL builds installed in the
   same environment, except when a CUDA build of PyTorch is installed there.
+
+## Upstream files this branch changes
+
+Tenstorrent-only files live under `contrib/tt/`, plus the new `src/plugins/ucx/dmabuf.cpp`, `src/plugins/ucx/dmabuf.h`, `test/gtest/ucx_dmabuf_test.cpp` and `test/python/test_tt_dmabuf.py`. These upstream files carry Tenstorrent hunks; check them first when merging a new upstream release:
+
+| File | Hunk |
+|---|---|
+| `meson.build` | Defines `HAVE_UCS_TT_DMABUF` when UCX has the patch |
+| `src/plugins/ucx/ucx_backend.cpp`, `ucx_backend.h` | The `dmabuf_memory` backend parameter, and registration of memory with a `dmabuf_fd=` note |
+| `src/plugins/ucx/ucx_utils.cpp`, `ucx_utils.h` | `memReg` takes `dmabuf_backed`: a `VRAM_SEG` range backed by a dma-buf skips the GPU memory-type check |
+| `src/plugins/ucx/meson.build`, `test/gtest/meson.build` | The new source and test files |
+| `test/unit/plugins/ucx/ucx_worker_test.cpp` | Follows the changed registration signature |
+| `src/bindings/python/nixl-meta/nixl/__init__.py` | `import nixl` tries `nixl_tt` first |
+| `.gitignore` | The build folders of `build-tt-wheel.sh` |
+| `README.md` | The Tenstorrent header |

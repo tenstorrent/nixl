@@ -3,6 +3,17 @@ SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES.
 SPDX-License-Identifier: Apache-2.0
 -->
 
+# NIXL for Tenstorrent
+
+This is the Tenstorrent branch of [NIXL](https://github.com/ai-dynamo/nixl). It is NIXL 1.5.0 plus a small change to the UCX backend and a patch to UCX 1.23.0: an RDMA network card can then transfer the DRAM of a Tenstorrent Blackhole card directly, through a dma-buf. vLLM uses it for prefill/decode disaggregation on Tenstorrent hardware ([vllm-tt-plugin](https://github.com/tenstorrent/vllm-tt-plugin), `docs/PD_DISAGGREGATION.md`).
+
+- What changes, how to build, how to test: [contrib/tt/README.md](contrib/tt/README.md)
+- How to contribute to this branch: [contrib/tt/CONTRIBUTING.md](contrib/tt/CONTRIBUTING.md)
+
+The upstream README follows.
+
+---
+
 # NVIDIA Inference Xfer Library (NIXL)
 
 NVIDIA Inference Xfer Library (NIXL) is targeted for accelerating point to point communications in AI inference frameworks such as NVIDIA Dynamo, while providing an abstraction over various types of memory (e.g., CPU and GPU) and storage (e.g., file, block and object store) through a modular plug-in architecture.
