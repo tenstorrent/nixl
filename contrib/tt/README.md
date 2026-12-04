@@ -17,8 +17,9 @@ The card's driver (tt-kmd 2.10.0 or newer) exports card memory as a dma-buf, a
 file descriptor that a network card can register. NIXL identifies memory by an
 address, and card memory has none, so the caller also reserves an address range
 as large as the dma-buf, with no access rights, to name it. tt-metal does both:
-`ttnn.experimental.export_dram_bank_dmabuf(device_id, bank_id)` returns `fd`,
-`address` and `size` for one DRAM bank.
+`ttnn.experimental.DramBankDmabuf(device_id, bank_id)` exports one DRAM bank and
+has the properties `fd`, `address` and `size`. Its `close()`, or the end of a
+`with` block, closes `fd` and releases the address range.
 
 Create the UCX backend with the parameter `dmabuf_memory=true`, and register
 memory as `VRAM_SEG` (`"VRAM"` in Python) with a note that says where it lies
@@ -32,8 +33,8 @@ agent.register_memory(descs)
 ```
 
 From then on `address + offset` is used like any other registered address, by
-this agent and by remote agents, in transfer lists of type `VRAM`. Keep `fd`
-open and the address range reserved until the memory is deregistered.
+this agent and by remote agents, in transfer lists of type `VRAM`. Deregister
+the memory before you close the `DramBankDmabuf` object.
 
 The CPU cannot read or write this memory: touching the address range stops the
 process. `dmabuf_memory=true` therefore sets `UCX_TLS=rc`,
@@ -78,7 +79,7 @@ Pick the network card with UCX's usual variable, for example:
 
 - Anywhere: the `UcxDmabuf*` tests in the `gtest` binary of a NIXL build tree.
 - On two Blackhole cards, from the installed packages and a tt-metal that has
-  `export_dram_bank_dmabuf`: `pytest test/python/test_tt_dmabuf.py`. It
+  `DramBankDmabuf`: `pytest test/python/test_tt_dmabuf.py`. It
   overwrites part of DRAM bank 0 on cards 0 and 1, so nothing else may be
   using them.
 
