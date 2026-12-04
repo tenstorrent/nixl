@@ -18,7 +18,7 @@ This repository is [NIXL](https://github.com/ai-dynamo/nixl) at an upstream rele
 
 | Belongs here | Does not belong here |
 |---|---|
-| Generic dma-buf support in the UCX backend: memory that a network card reaches through a dma-buf, of any device | Tenstorrent-specific knowledge in NIXL: bank tables, NOC (network-on-chip) coordinates, card addresses. tt-metal (`ttnn.experimental.export_dram_bank_dmabuf`) owns them |
+| Generic dma-buf support in the UCX backend: memory that a network card reaches through a dma-buf, of any device | Tenstorrent-specific knowledge in NIXL: bank tables, NOC (network-on-chip) coordinates, card addresses. tt-metal (`ttnn.experimental.DramBankDmabuf`) owns them |
 | The UCX patch in `contrib/tt/ucx-patches/`, against one released UCX version | A fork of UCX, or UCX source files copied into this repository |
 | The wheel build in `contrib/tt/build-tt-wheel.sh` and its packaging | vLLM changes. Those go to [vllm-tt-plugin](https://github.com/tenstorrent/vllm-tt-plugin) |
 | Tests of the dma-buf path: `test/gtest/ucx_dmabuf_test.cpp`, `test/python/test_tt_dmabuf.py` | Changes to upstream behavior that a dma-buf does not need |

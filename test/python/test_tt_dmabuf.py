@@ -16,7 +16,7 @@
 """Tenstorrent card memory to card memory over RDMA, through the Python API.
 
 Needs the packages from contrib/tt/build-tt-wheel.sh, a tt-metal with
-ttnn.experimental.export_dram_bank_dmabuf, Blackhole cards 0 and 1, and an RDMA
+ttnn.experimental.DramBankDmabuf, Blackhole cards 0 and 1, and an RDMA
 network card (pick it with UCX_NET_DEVICES). See contrib/tt/README.md.
 
 The test overwrites a scratch range of DRAM bank 0 on both cards. It checks
@@ -54,7 +54,7 @@ class Card:
         self.device_id = device_id
         entry = ttnn.cluster.get_dram_bank_table(device_id)[BANK]
         self.core = (entry["noc_x"], entry["noc_y"])
-        self.bank = ttnn.experimental.export_dram_bank_dmabuf(device_id, BANK)
+        self.bank = ttnn.experimental.DramBankDmabuf(device_id, BANK)
 
         self.agent = nixl_agent(f"card{device_id}", nixl_agent_config(backends=[]))
         self.agent.create_backend("UCX", {"dmabuf_memory": "true"})
@@ -64,8 +64,8 @@ class Card:
 
     def desc(self, offset, length):
         """A registration descriptor for [offset, offset + length) of the bank."""
-        note = f"dmabuf_fd={self.bank['fd']},offset={offset}"
-        return (self.bank["address"] + offset, length, 0, note)
+        note = f"dmabuf_fd={self.bank.fd},offset={offset}"
+        return (self.bank.address + offset, length, 0, note)
 
     def write(self, offset, data):
         # The strict-ordering write: the host CPU does not hold these bytes back in a buffer.
@@ -79,10 +79,8 @@ class Card:
 
     def close(self):
         self.agent.deregister_memory(self.registered)
-        os.close(self.bank["fd"])
-        ttnn.experimental.release_dram_bank_address_range(
-            self.bank["address"], self.bank["size"]
-        )
+        # Closes the dma-buf descriptor and releases the address range.
+        self.bank.close()
 
 
 @pytest.fixture(scope="module")
