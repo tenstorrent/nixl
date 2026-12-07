@@ -17,9 +17,10 @@ The card's driver (tt-kmd 2.10.0 or newer) exports card memory as a dma-buf, a
 file descriptor that a network card can register. NIXL identifies memory by an
 address, and card memory has none, so the caller also reserves an address range
 as large as the dma-buf, with no access rights, to name it. tt-metal does both:
-`ttnn.experimental.DramBankDmabuf(device_id, bank_id)` exports one DRAM bank and
-has the properties `fd`, `address` and `size`. Its `close()`, or the end of a
-`with` block, closes `fd` and releases the address range.
+`ttnn._ttnn.operations.experimental.DramBankDmabuf(device_id, bank_id)` exports
+one DRAM bank and has the properties `fd`, `address` and `size`. Its `close()`,
+or the end of a `with` block, closes `fd` and releases the address range. ttnn
+keeps the class private, under `ttnn._ttnn`, while its API may still change.
 
 Create the UCX backend with the parameter `dmabuf_memory=true`, and register
 memory as `VRAM_SEG` (`"VRAM"` in Python) with a note that says where it lies
