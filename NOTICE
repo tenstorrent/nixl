@@ -41,10 +41,7 @@ Tenstorrent documentation:
     SECURITY.md
 
 Files that carry an "SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc." header
-are original Tenstorrent work. They are licensed under the Apache License,
-Version 2.0, except contrib/tt/ucx-patches/0001-tt-dmabuf.patch, which is
-licensed under the BSD 3-Clause License, the license of UCX (see
-contrib/tt/ucx-patches/LICENSE).
+are original Tenstorrent work, licensed under the Apache License, Version 2.0.
 
 ================================================================================
 

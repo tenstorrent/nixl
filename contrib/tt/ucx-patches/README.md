@@ -27,4 +27,4 @@ The table holds 1024 ranges. A Blackhole card needs 8, one per DRAM bank.
 
 ## License
 
-The patches in this folder are licensed under the BSD 3-Clause License ([LICENSE](LICENSE)), the license of UCX, so that they can be offered to UCX upstream. The rest of this repository uses the Apache License 2.0.
+The patches in this folder are Tenstorrent work under the Apache License 2.0, like the rest of this repository. UCX itself is under the BSD 3-Clause License, so a patched UCX contains code under both licenses. The `nixl_tt` package includes both license texts (`LICENSE` and `licenses/UCX-LICENSE`).
