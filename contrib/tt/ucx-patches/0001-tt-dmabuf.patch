@@ -1,5 +1,5 @@
 SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc.
-SPDX-License-Identifier: BSD-3-Clause
+SPDX-License-Identifier: Apache-2.0
 
 UCX 1.23.0: let a dma-buf back a registered address range. See README.md.
 
