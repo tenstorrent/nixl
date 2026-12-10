@@ -110,4 +110,4 @@ Tenstorrent-only files live under `contrib/tt/`, plus the new `src/plugins/ucx/d
 | `CONTRIBUTING.md` | A pointer to the Tenstorrent contribution rules |
 | `SECURITY.md` | The Tenstorrent security policy |
 
-`NOTICE`, `LICENSE_understanding.txt`, `AGENTS.md`, `CLAUDE.md` and `.github/CODEOWNERS` are new files that upstream does not have. Keep the list of changed files in `NOTICE` the same as this table.
+`NOTICE`, `AGENTS.md`, `CLAUDE.md` and `.github/CODEOWNERS` are new files that upstream does not have. Keep the list of changed files in `NOTICE` the same as this table.

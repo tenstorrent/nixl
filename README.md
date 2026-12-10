@@ -35,7 +35,6 @@ Report bugs with [GitHub Issues](https://github.com/tenstorrent/nixl/issues) and
 ## License
 
 - [LICENSE](LICENSE): Overall license for this project, except where specified. This is the unchanged upstream NIXL license (Apache License 2.0). Tenstorrent's changes are also released under the Apache License 2.0.
-- [LICENSE_understanding.txt](LICENSE_understanding.txt): Tenstorrent's clarification of how the license applies to this project.
 - [NOTICE](NOTICE): Copyright attributions, the upstream files that Tenstorrent changed, and third-party components.
 - [examples/device/ep/LICENSE-DeepEP](examples/device/ep/LICENSE-DeepEP): MIT License for the code under `examples/device/ep`, which is derived from DeepEP.
 - [licenses/NVIDIA-proprietary-LICENSE.txt](licenses/NVIDIA-proprietary-LICENSE.txt): License for the NVIDIA modules that upstream NIXL Python packages bundle.

@@ -40,8 +40,22 @@ Tenstorrent documentation:
     CONTRIBUTING.md
     SECURITY.md
 
+Tenstorrent USA, Inc. added the following files. They are original Tenstorrent
+work, licensed under the Apache License, Version 2.0:
+
+    contrib/tt/
+    src/plugins/ucx/dmabuf.cpp
+    src/plugins/ucx/dmabuf.h
+    test/gtest/ucx_dmabuf_test.cpp
+    test/python/test_tt_dmabuf.py
+    .github/CODEOWNERS
+    AGENTS.md
+    CLAUDE.md
+
 Files that carry an "SPDX-FileCopyrightText: 2026 Tenstorrent USA, Inc." header
-are original Tenstorrent work, licensed under the Apache License, Version 2.0.
+contain Tenstorrent work. In the upstream files listed above, that line sits
+next to the upstream copyright line, and the Tenstorrent line covers only the
+Tenstorrent changes.
 
 ================================================================================
 
