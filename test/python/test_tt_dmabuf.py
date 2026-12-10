@@ -50,11 +50,13 @@ class Card:
     """DRAM bank 0 of one card: its dma-buf, an agent that registered the
     scratch range, and access through ttnn to check transfers."""
 
-    def __init__(self, device_id):
+    def __init__(self, device, device_id):
         self.device_id = device_id
         entry = ttnn.cluster.get_dram_bank_table(device_id)[BANK]
         self.core = (entry["noc_x"], entry["noc_y"])
-        self.bank = ttnn._ttnn.operations.experimental.DramBankDmabuf(device_id, BANK)
+        self.bank = ttnn._ttnn.operations.experimental.DramBankDmabuf(
+            device, device_id, BANK
+        )
 
         self.agent = nixl_agent(f"card{device_id}", nixl_agent_config(backends=[]))
         self.agent.create_backend("UCX", {"dmabuf_memory": "true"})
@@ -87,7 +89,7 @@ class Card:
 def cards():
     devices = ttnn.CreateDevices(list(CARDS))
     try:
-        a, b = (Card(device_id) for device_id in CARDS)
+        a, b = (Card(devices[device_id], device_id) for device_id in CARDS)
         a.agent.add_remote_agent(b.agent.get_agent_metadata())
         b.agent.add_remote_agent(a.agent.get_agent_metadata())
         yield a, b
@@ -149,7 +151,7 @@ def test_no_stale_data(cards):
 
 def test_registration_errors(cards):
     card, other = cards
-    fd, address, size = card.bank["fd"], card.bank["address"], card.bank["size"]
+    fd, address, size = card.bank.fd, card.bank.address, card.bank.size
     bad_descs = {
         "malformed note": (address, 4096, 0, f"dmabuf_fd={fd}"),
         "bad fd": (address, 4096, 0, "dmabuf_fd=1000000,offset=0"),
@@ -159,7 +161,7 @@ def test_registration_errors(cards):
             address,
             4096,
             0,
-            f"dmabuf_fd={other.bank['fd']},offset=0",
+            f"dmabuf_fd={other.bank.fd},offset=0",
         ),
     }
     for what, desc in bad_descs.items():
