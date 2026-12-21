@@ -110,7 +110,6 @@ doc["project"]["license-files"] = [
     for f in [
         "LICENSE",
         "NOTICE",
-        "LICENSE_understanding.txt",
         "ATTRIBUTIONS-CPP.md",
         "licenses/UCX-LICENSE",
     ]
